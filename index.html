@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111827">
+  <title>Receipt Studio | Create a receipt</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Receipt Studio home">
+        <span class="brand-mark">R</span>
+        <span>receipt<span class="brand-light">studio</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <button class="nav-item active" type="button"><span class="nav-icon">▤</span> Receipt builder</button>
+      <div class="side-note">
+        <div class="note-icon">✦</div>
+        <strong>Simple business, clear records.</strong>
+        <p>Create a polished receipt in a few moments. No account required.</p>
+      </div>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        Free workspace
+        <span class="version">v1.0</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <div class="eyebrow">YOUR WORKSPACE / RECEIPTS</div>
+          <h1>Create a receipt</h1>
+          <p class="subheading">Add the transaction details. Your receipt updates as you work.</p>
+        </div>
+        <div class="top-actions">
+          <button class="button button-quiet" id="resetBtn" type="button">Reset</button>
+          <button class="button button-dark" id="printTopBtn" type="button"><span>↓</span> Print / Save PDF</button>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <section class="editor-panel">
+          <div class="section-heading">
+            <div><span class="step">01</span><h2>Receipt details</h2></div>
+            <span class="required-hint">Fields marked * are required</span>
+          </div>
+
+          <div class="form-card">
+            <div class="form-section">
+              <div class="form-title"><span class="mini-icon">▣</span><div><h3>Business information</h3><p>Who is issuing this receipt?</p></div></div>
+              <div class="field-grid">
+                <label class="field full">Business name <b>*</b><input id="businessName" value="Your Business Name" placeholder="e.g. Austin Stores"></label>
+                <label class="field">Phone number<input id="businessPhone" placeholder="+234 800 000 0000"></label>
+                <label class="field">Email address<input id="businessEmail" type="email" placeholder="hello@business.com"></label>
+                <label class="field full">Business address<input id="businessAddress" placeholder="Street, City, State"></label>
+              </div>
+            </div>
+            <div class="form-section">
+              <div class="form-title"><span class="mini-icon">▧</span><div><h3>Transaction information</h3><p>Record the sale details.</p></div></div>
+              <div class="field-grid">
+                <label class="field">Receipt number<input id="receiptNumber" value="RC-0001"></label>
+                <label class="field">Date<input id="receiptDate" type="date"></label>
+                <label class="field">Customer name<input id="customerName" placeholder="Walk-in customer"></label>
+                <label class="field">Payment method<select id="paymentMethod"><option>Cash</option><option>Bank transfer</option><option>POS</option><option>Card</option><option>Other</option></select></label>
+              </div>
+            </div>
+            <div class="form-section items-section">
+              <div class="form-title item-title"><span class="mini-icon">☷</span><div><h3>Items purchased</h3><p>Add each product or service to the receipt.</p></div></div>
+              <div class="items-head"><span>DESCRIPTION</span><span>QTY</span><span>UNIT PRICE (₦)</span><span></span></div>
+              <div id="itemsList"></div>
+              <button class="add-item" id="addItemBtn" type="button">＋ <span>Add another item</span></button>
+            </div>
+            <div class="form-section">
+              <div class="form-title"><span class="mini-icon">％</span><div><h3>Adjustments</h3><p>Optional discount and tax.</p></div></div>
+              <div class="field-grid">
+                <label class="field">Discount (₦)<input id="discount" type="number" min="0" step="0.01" value="0"></label>
+                <label class="field">Tax (%)<input id="taxRate" type="number" min="0" step="0.01" value="0"></label>
+                <label class="field full">Additional note<textarea id="receiptNote" rows="2" placeholder="Thank you for your business."></textarea></label>
+              </div>
+            </div>
+          </div>
+          <div class="editor-foot"><span>✦</span> Your information stays in this browser in this version.</div>
+        </section>
+
+        <section class="preview-panel">
+          <div class="preview-head">
+            <div><span class="step">02</span><h2>Live preview</h2></div>
+            <span class="live-indicator"><i></i> LIVE</span>
+          </div>
+          <div class="theme-picker">
+            <span>RECEIPT STYLE</span>
+            <div class="theme-options" role="group" aria-label="Receipt themes">
+              <button class="theme-btn selected" data-theme="classic" type="button"><i class="swatch swatch-classic"></i>Classic</button>
+              <button class="theme-btn" data-theme="modern" type="button"><i class="swatch swatch-modern"></i>Modern</button>
+              <button class="theme-btn" data-theme="minimal" type="button"><i class="swatch swatch-minimal"></i>Minimal</button>
+              <button class="theme-btn" data-theme="bold" type="button"><i class="swatch swatch-bold"></i>Bold</button>
+            </div>
+          </div>
+          <div class="receipt-stage">
+            <article class="receipt theme-classic" id="receipt">
+              <div class="receipt-topline"></div>
+              <div class="receipt-header">
+                <div class="receipt-brand" id="pBusinessName">Your Business Name</div>
+                <div class="receipt-business-details" id="pBusinessDetails">Your business details will appear here</div>
+                <div class="receipt-label">PAYMENT RECEIPT</div>
+              </div>
+              <div class="receipt-meta">
+                <div><span>RECEIPT NO.</span><strong id="pReceiptNumber">RC-0001</strong></div>
+                <div><span>DATE</span><strong id="pDate">—</strong></div>
+              </div>
+              <div class="receipt-customer"><span>RECEIVED FROM</span><strong id="pCustomer">Walk-in customer</strong></div>
+              <div class="receipt-table">
+                <div class="receipt-table-head"><span>ITEM</span><span>QTY</span><span>AMOUNT</span></div>
+                <div id="pItems"></div>
+              </div>
+              <div class="receipt-totals">
+                <div><span>Subtotal</span><strong id="pSubtotal">₦0.00</strong></div>
+                <div><span>Discount</span><strong id="pDiscount">− ₦0.00</strong></div>
+                <div><span>Tax</span><strong id="pTax">₦0.00</strong></div>
+                <div class="grand-total"><span>TOTAL PAID</span><strong id="pTotal">₦0.00</strong></div>
+              </div>
+              <div class="receipt-payment"><span>PAYMENT METHOD</span><strong id="pPayment">Cash</strong></div>
+              <div class="receipt-thanks" id="pNote">Thank you for your business.</div>
+              <div class="receipt-footer">Generated with Receipt Studio</div>
+            </article>
+          </div>
+          <button class="button button-dark print-button" id="printBtn" type="button"><span>↓</span> Print receipt / Save as PDF</button>
+          <p class="preview-tip">Tip: In the print window, choose “Save as PDF” to download a copy.</p>
+        </section>
+      </div>
+      <footer class="page-footer"><span>RECEIPT STUDIO</span><span>Simple tools for everyday business.</span></footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
