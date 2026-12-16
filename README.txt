@@ -18,18 +18,6 @@ The page should open in Chrome, Edge, Firefox or Safari. An internet connection 
 MOBILE
 The layout adapts to phone screens. The form appears first, followed by the live receipt preview. The print/save button remains easy to reach. You can also open the published GitHub Pages address directly on a phone.
 
-PUBLISH ON GITHUB PAGES
-1. Sign in at https://github.com/.
-2. Create a new repository named receipt-studio. Set it to Public.
-3. Open the repository and choose Add file > Upload files.
-4. Extract the ZIP on your computer first.
-5. Upload index.html, styles.css and script.js from the extracted folder. Upload the files themselves into the repository root, not the ZIP and not a nested folder.
-6. Commit the files.
-7. Open Settings > Pages.
-8. Under Build and deployment, choose Deploy from a branch.
-9. Choose branch main and folder /(root), then Save.
-10. Wait for GitHub Pages to publish. Your site address will look like:
-    https://YOUR-GITHUB-USERNAME.github.io/receipt-studio/
 
 FEATURES
 - Business name, contact and address
