@@ -52,3 +52,11 @@
   .receipt{padding-left:12px;padding-right:12px}
   .receipt-table-head,.preview-item{grid-template-columns:minmax(0,1fr) 25px 76px;gap:5px}
 }
+
+
+/* PLAYHOUSE DARK DESIGN SYSTEM */
+:root{--ink:#f1f3f7;--muted:#9aa5b5;--line:#30394a;--paper:#1b2331;--canvas:#101722;--accent:#8b83ff;--green:#49c99a;color-scheme:dark}
+body{background:#101722;color:#f1f3f7}.main{background:#101722}.sidebar{background:#0b111b;border-right:1px solid #252e3d}.brand-light{color:#aab4c5}.side-label,.eyebrow,.subheading,.required-hint,.form-title p,.items-head,.editor-foot,.preview-tip{color:#929eb0}.nav-item{background:#242e40;color:#f1f3f7}.side-note{background:#151f2d;border-color:#2b3749}.form-card,.theme-picker{background:#182231;border-color:#2c3748;box-shadow:none}.form-section{border-color:#2b3545}.form-title h3,.section-heading h2,.preview-head h2{color:#eef1f6}.step{background:#302e58;color:#b8b3ff}.mini-icon{background:#302d52;color:#b5adff}.field{color:#b8c2d0}.field input,.field select,.field textarea,.item-row input{background:#101925;border-color:#354154;color:#f1f3f7}.field input::placeholder,.field textarea::placeholder{color:#718096}.field input:focus,.field select:focus,.field textarea:focus,.item-row input:focus{border-color:#8b83ff;box-shadow:0 0 0 3px #8b83ff20}.button{border-color:#354154}.button-quiet{background:#1b2636;color:#d4dbe5}.button-dark{background:#756de8;border-color:#756de8;color:#fff}.button-dark:hover{background:#8b83ff}.add-item{background:#242343;border-color:#514b91;color:#c2bdff}.theme-btn{background:#121b28;border-color:#354154;color:#c2cad6}.theme-btn.selected{background:#29264a;border-color:#8b83ff;color:#d0ccff}.receipt-stage{background:#111a27;border-color:#303b4d}.page-footer{border-color:#30394a;color:#8793a5}
+/* Keep the generated receipt itself print-ready and light. */
+.receipt{background:#fff!important;color:#263143!important;color-scheme:light}.receipt *{color-scheme:light}.receipt input,.receipt select{color-scheme:light}
+@media print{body,.main{background:#fff!important;color:#111!important}}
